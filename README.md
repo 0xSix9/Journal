@@ -16,27 +16,48 @@ Journal helps traders record executions, review performance and plan position ri
 - **Risk tools** — calculate position size from balance, risk percentage, entry, stop and the instrument's USD value per price unit per quantity.
 - **Daily risk guard** — warn when planned risk for a trading date exceeds the configured limit.
 
-## Getting started
+## Installation
 
-### Download
+### Download the macOS app
 
-Download the latest macOS installer from [GitHub Releases](https://github.com/0xSix9/Journal/releases). If no release is published yet, use the build-from-source instructions below.
+Check [GitHub Releases](https://github.com/0xSix9/Journal/releases) for a packaged DMG installer. When a DMG is available, download it, open it, drag **Journal.app** into **Applications**, eject the disk image and launch Journal from Applications.
+
+If no installer is attached to the latest release, build the app from source using the instructions below.
+
+**macOS security note:** the current packaging configuration uses ad-hoc signing and does not perform Apple Developer ID signing or notarization. Gatekeeper may show a security warning. Only use **Open Anyway** in System Settings → Privacy & Security when you trust the exact app you built or downloaded. Do not disable Gatekeeper globally.
 
 ### Build from source
 
 Requirements:
 
-- macOS with Apple Silicon for the native Apple Silicon build
-- Node.js and npm
-- Rust toolchain (including Cargo)
+- macOS; the documented native target is Apple Silicon (M1–M4)
+- Node.js 22 and npm
+- Rust stable and Cargo
 - Xcode Command Line Tools
 
-Clone and build:
+Install Xcode Command Line Tools:
+
+```sh
+xcode-select --install
+```
+
+Install Node.js 22 from [nodejs.org](https://nodejs.org/) and Rust from [rustup.rs](https://rustup.rs/). Then clone the repository and install dependencies:
 
 ```sh
 git clone https://github.com/0xSix9/Journal.git
 cd Journal
 npm ci
+```
+
+Run the desktop app in development mode:
+
+```sh
+npm run tauri -- dev
+```
+
+Build and package the macOS app:
+
+```sh
 npm test
 cargo test --manifest-path src-tauri/Cargo.toml
 ./package-macos.sh
@@ -44,7 +65,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 
 The app bundle is generated under `src-tauri/target/release/bundle/macos/`; the DMG is written to `release/`. The packaging script stops rather than overwriting an existing installer.
 
-The current packaging configuration uses ad-hoc signing. Distribution outside your own Mac may require Apple Developer ID signing and notarization.
+For a complete step-by-step walkthrough, including first launch, updating, backup and restore, uninstalling and troubleshooting, see the **[Installation Guide](docs/INSTALLATION.md)**.
 
 ## Using Journal
 
