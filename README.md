@@ -1,6 +1,6 @@
 # Journal
 
-An offline, English-language trading journal for macOS with Gregorian date-only records and local SQLite storage.
+An offline,  trading journal for macOS with Gregorian date-only records and local SQLite storage.
 
 ## Workspace
 
