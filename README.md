@@ -1,6 +1,6 @@
 # Journal
 
-An offline,  trading journal for macOS with local SQLite storage.
+An offline trading journal for macOS, built with Tauri, React, TypeScript and Rust, with local SQLite storage.
 
 ## Workspace
 
@@ -32,3 +32,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
 The app is built under `src-tauri/target/release/bundle/macos/` and the installer under `release/`. The app is ad hoc signed. Developer ID signing and notarization require Apple credentials.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
