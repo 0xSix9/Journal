@@ -54,8 +54,7 @@ jobs:
               echo "Release commit must match package.json version"
               exit 1
             fi
-            existing=$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha 2>/dev/null || true)
-            if [ -n "$existing" ]; then
+            if existing=$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha 2>/dev/null); then
               if [ "$existing" != "$GITHUB_SHA" ]; then
                 echo "Tag $tag already points to another commit"
                 exit 1
