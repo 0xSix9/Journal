@@ -1,5 +1,11 @@
 # Journal
 
+## Download
+
+Download the latest macOS installer from [GitHub Releases](https://github.com/0xSix9/Journal/releases/latest).
+
+Open the `.dmg` file and drag **Journal** into **Applications**. The current build is for Apple Silicon Macs (M1 and later). The app is ad hoc signed and has not been notarized. If macOS blocks the first launch, right-click **Journal** in Applications and choose **Open**. If needed, allow it in **System Settings → Privacy & Security**.
+
 An offline trading journal for macOS, built with Tauri, React, TypeScript and Rust, with local SQLite storage.
 
 ## Workspace
